@@ -64,14 +64,38 @@
           <div class="section-kicker">ITT ÉS MOST <span class="section-spark">✳</span></div>
           <h2 id="departures-title">Következő indulások</h2>
         </div>
-        <div class="sample-badge"><span class="sample-dot"></span> BEMUTATÓ ADATOK</div>
+        <div class="sample-badge" [class.sample-badge-live]="snapshot() && !isStale()">
+          <span class="sample-dot"></span>
+          @if (isLoading() && !snapshot()) {
+            ADATOK BETÖLTÉSE
+          } @else if (loadError() || isStale()) {
+            ADAT ELAVULT
+          } @else {
+            SZKT ADATOK
+          }
+        </div>
       </div>
-      <div class="demo-note" role="note">
+      <div class="demo-note" role="status" aria-live="polite">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/>
           <path d="M10 9v4m0-7h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
         </svg>
-        Ez egy előnézeti menetrend mintaadatokkal, nem élő közlekedési információ.
+        @if (loadError()) {
+          {{ loadError() }}
+          @if (lastUpdated()) {
+            Utolsó sikeres frissítés: {{ lastUpdated() }}.
+          }
+        } @else if (isLoading() && !snapshot()) {
+          SZKT-indulások betöltése…
+        } @else if (snapshot()) {
+          @if (isStale()) {
+            Az adatok elavultak. Utolsó frissítés: {{ lastUpdated() }}.
+          } @else {
+            SZKT-adatok · frissítve {{ lastUpdated() }} · automatikus frissítés kb. 5 percenként.
+          }
+          <a href="http://mobil.szkt.hu/StopArea/StopAreaLineIndex?stopAreaRef=1989" target="_blank" rel="noopener noreferrer">SZKT · 1989</a>
+          <a href="http://mobil.szkt.hu/StopArea/StopAreaLineIndex?stopAreaRef=9510" target="_blank" rel="noopener noreferrer">Kelemen utca · 9510</a>
+        }
       </div>
       <div class="departures-card">
         <div class="table-head">
@@ -80,28 +104,32 @@
           <span>INDULÁS</span>
           <span>ÁLLAPOT</span>
         </div>
-        @for (departure of departures(); track departure.line + departure.time) {
+        @for (departure of departures(); track departure.line + departure.departureAt) {
           <article class="departure-row">
             <div class="line-cell">
-              <span class="line-badge" [class.line-badge-green]="departure.color === 'green'" [class.line-badge-blue]="departure.color === 'blue'">{{ departure.line }}</span>
-              <span class="line-type">BUSZ</span>
+              <span class="line-badge" [class.line-badge-green]="departure.mode !== 'Trolley'" [class.line-badge-blue]="departure.mode === 'Trolley'">{{ departure.line }}</span>
+              <span class="line-type">{{ modeLabel(departure.mode) }}</span>
             </div>
             <div class="destination-cell">
               <strong>{{ departure.destination }}</strong>
-              <span>{{ departure.via }}</span>
+              <span>{{ modeLabel(departure.mode) }} · {{ departure.stop }}</span>
             </div>
             <div class="time-cell">
-              <strong>{{ departure.time }}</strong>
-              <span>{{ departure.platform }}</span>
+              <strong>{{ formatDepartureTime(departure.departureAt) }}</strong>
+              <span>{{ formatRelativeTime(departure.departureAt) }}</span>
             </div>
             <div class="status-cell">
-              <span class="status-pill" [class.status-soon]="departure.status === 'Hamarosan'">
+              <span class="status-pill" [class.status-soon]="departure.isRealtime">
                 <span class="status-dot"></span>{{ departure.status }}
               </span>
             </div>
           </article>
+        } @empty {
+          @if (!isLoading() && !loadError()) {
+            <div class="empty-state">Jelenleg nincs több közelgő indulás a megállóból.</div>
+          }
         }
-        <div class="board-footer"><span>Összesen <strong>10</strong> közelgő indulás</span><span class="footer-decoration">JÓ UTAT! <span>✳</span></span></div>
+        <div class="board-footer"><span>Összesen <strong>{{ departures().length }}</strong> közelgő indulás</span><span class="footer-decoration">JÓ UTAT! <span>✳</span></span></div>
       </div>
     </section>
 
@@ -112,8 +140,8 @@
         </svg>
       </div>
       <div class="stop-copy"><strong>Széchenyi tér</strong><span>Szeged belvárosának szívében</span></div>
-      <div class="stop-meta"><span class="meta-label">MEGÁLLÓ AZONOSÍTÓ</span><strong>SZ-001</strong></div>
-      <div class="stop-meta stop-meta-right"><span class="meta-label">KÖZLEKEDÉSI KAPCSOLAT</span><strong>Helyi autóbusz</strong></div>
+      <div class="stop-meta"><span class="meta-label">SZKT MEGÁLLÓAZONOSÍTÓK</span><strong>1989 · 9510</strong></div>
+      <div class="stop-meta stop-meta-right"><span class="meta-label">KÖZLEKEDÉSI KAPCSOLAT</span><strong>Busz, villamos, trolibusz</strong></div>
     </section>
   </main>
   <footer class="page-footer"><span>© 2026 MENETREND SZEGED</span><span>KÉSZÜLT SZERETETTEL <span class="footer-heart">♥</span> A NAPFÉNY VÁROSÁBAN</span></footer>

@@ -30,9 +30,11 @@ h1 span{color:#eacb8b;font-style:italic}
 .section-kicker{font-size:8px;letter-spacing:1.8px;color:#8f9b8e}.section-spark{font-size:12px;color:#d0a956}
 h2{font-family:Georgia,serif;font-size:26px;letter-spacing:-.5px;font-weight:400;margin:6px 0 0}
 .sample-badge{display:flex;align-items:center;gap:7px;border:1px solid #eddfc5;background:#fbf5e9;border-radius:20px;padding:7px 10px;color:#947541;font-size:8px;letter-spacing:1px;font-weight:700}
+.sample-badge-live{color:#4d7658}
 .sample-dot{width:6px;height:6px;background:#d2a74e;border-radius:50%}
 .demo-note{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#826b40;background:#fbf5e9;border:1px solid #f0e5d1;border-radius:7px;padding:9px 12px;font-size:10px}
-.demo-note svg{width:15px;height:15px;flex:none}
+.demo-note svg{width:15px;height:15px;flex:none}.demo-note a{color:inherit}
+.empty-state{padding:24px;text-align:center;color:#8d978f}
 .departures-card{overflow:hidden;background:white;border:1px solid #e9e9e2;border-radius:10px;box-shadow:0 6px 25px #263b3210}
 .table-head,.departure-row{display:grid;grid-template-columns:1.03fr 2.7fr 1.2fr 1.5fr;align-items:center;padding:0 20px}
 .table-head{height:34px;background:#fbfbf8;color:#9aa39a;font-size:8px;letter-spacing:1.2px;font-weight:700}

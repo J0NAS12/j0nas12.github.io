@@ -44,6 +44,7 @@ yarn-error.log*
 testem.log
 /typings
 __screenshots__/
+/public/data/szkt-departures.json
 
 # System files
 .DS_Store
