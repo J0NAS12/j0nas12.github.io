@@ -1,0 +1,120 @@
+<div class="page-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Szeged menetrend kezdőlap">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M7 23.5h18M9 20V9.5h14V20M12 14h8M12 17.5h2m4 0h2M11 23.5v2m10-2v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="11" cy="21" r="1.5" fill="currentColor"/>
+          <circle cx="21" cy="21" r="1.5" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy"><strong>menetrend</strong><span>SZEGED</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="city-label"><span class="city-dot"></span> Szeged, Magyarország</span>
+      <span class="topbar-divider"></span>
+      <span class="clock" aria-label="Helyi idő">{{ currentTime() }}</span>
+      <span class="avatar" aria-hidden="true">SZ</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A VÁROS RITMUSÁRA HANGOLVA</div>
+        <h1>Indulj tovább,<br /><span>könnyedén.</span></h1>
+        <p class="intro-description">Minden indulás egy jó nap kezdete. Nézd meg, mikor jön a következő járat.</p>
+        <div class="location-chip">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M16 8.3c0 4.1-6 9-6 9s-6-4.9-6-9a6 6 0 1 1 12 0Z" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span><small>KIVÁLASZTOTT MEGÁLLÓ</small><strong>Széchenyi tér</strong></span>
+          <span class="location-arrow" aria-hidden="true">⌄</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <svg class="city-illustration" viewBox="0 0 520 300" fill="none">
+          <path d="M0 250h520" stroke="white" stroke-opacity=".23"/>
+          <path d="M34 249v-76h60v76m-52-76v-18h44v18m-33-18v-21h22v21m-32 58h14m-14 16h14m17-16h14m-14 16h14" stroke="white" stroke-opacity=".82" stroke-width="2"/>
+          <path d="M110 249v-96h71v96m-57-96v-24h42v24m-31-24v-17h20v17m-28 44h12m14 0h12m-38 17h12m14 0h12m-38 17h12m14 0h12" stroke="white" stroke-opacity=".92" stroke-width="2"/>
+          <path d="M203 249v-63h48v63m-39-63v-22h30v22m-21-22v-18h12v18m-21 45h11m8 0h11m-30 15h11m8 0h11" stroke="white" stroke-opacity=".76" stroke-width="2"/>
+          <path d="M272 249v-88h61v88m-47-88v-20h34v20m-27-20v-16h20v16m-16 46h12m-12 15h12m-12 15h12" stroke="white" stroke-opacity=".9" stroke-width="2"/>
+          <path d="M360 249v-108h83v108m-66-108v-19h49v19m-39-19v-20h29v20m-30 52h12m15 0h12m-39 17h12m15 0h12m-39 17h12m15 0h12" stroke="white" stroke-opacity=".8" stroke-width="2"/>
+          <path d="M455 249v-72h42v72m-32-72v-17h22v17m-20 42h10m-10 14h10" stroke="white" stroke-opacity=".74" stroke-width="2"/>
+          <path d="M6 249h510" stroke="#EBCB8A" stroke-width="3"/>
+          <path d="M74 272c91-42 177-42 270 0m-245 0c79-31 152-31 230 0" stroke="white" stroke-opacity=".34" stroke-width="2" stroke-linecap="round"/>
+          <path d="M265 207h83v35h-83z" fill="#F2B84B"/>
+          <path d="M276 195h54v12h-54z" fill="#F8D38D"/>
+          <path d="M276 218h12m9 0h12m9 0h12m-54 12h12m9 0h12m9 0h12" stroke="#6B644F" stroke-opacity=".72" stroke-width="2"/>
+          <circle cx="282" cy="245" r="7" fill="#183F3A" stroke="#F3E9D1" stroke-width="2"/>
+          <circle cx="330" cy="245" r="7" fill="#183F3A" stroke="#F3E9D1" stroke-width="2"/>
+          <path d="M309 207v35" stroke="#6B644F" stroke-opacity=".55"/>
+        </svg>
+        <div class="art-caption"><span class="caption-dot"></span> SZEGED, A NAPFÉNY VÁROSA</div>
+      </div>
+    </section>
+
+    <section class="board-section" aria-labelledby="departures-title">
+      <div class="board-heading">
+        <div>
+          <div class="section-kicker">ITT ÉS MOST <span class="section-spark">✳</span></div>
+          <h2 id="departures-title">Következő indulások</h2>
+        </div>
+        <div class="sample-badge"><span class="sample-dot"></span> BEMUTATÓ ADATOK</div>
+      </div>
+      <div class="demo-note" role="note">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 9v4m0-7h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        Ez egy előnézeti menetrend mintaadatokkal, nem élő közlekedési információ.
+      </div>
+      <div class="departures-card">
+        <div class="table-head">
+          <span>JÁRAT</span>
+          <span>ÚTICÉL</span>
+          <span>INDULÁS</span>
+          <span>ÁLLAPOT</span>
+        </div>
+        @for (departure of departures(); track departure.line + departure.time) {
+          <article class="departure-row">
+            <div class="line-cell">
+              <span class="line-badge" [class.line-badge-green]="departure.color === 'green'" [class.line-badge-blue]="departure.color === 'blue'">{{ departure.line }}</span>
+              <span class="line-type">BUSZ</span>
+            </div>
+            <div class="destination-cell">
+              <strong>{{ departure.destination }}</strong>
+              <span>{{ departure.via }}</span>
+            </div>
+            <div class="time-cell">
+              <strong>{{ departure.time }}</strong>
+              <span>{{ departure.platform }}</span>
+            </div>
+            <div class="status-cell">
+              <span class="status-pill" [class.status-soon]="departure.status === 'Hamarosan'">
+                <span class="status-dot"></span>{{ departure.status }}
+              </span>
+            </div>
+          </article>
+        }
+        <div class="board-footer"><span>Összesen <strong>10</strong> közelgő indulás</span><span class="footer-decoration">JÓ UTAT! <span>✳</span></span></div>
+      </div>
+    </section>
+
+    <section class="bottom-strip" aria-label="Megálló információk">
+      <div class="stop-icon">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 20h16M6 20V9l6-5 6 5v11m-8 0v-6h4v6m-5-8h.01m6 0h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="stop-copy"><strong>Széchenyi tér</strong><span>Szeged belvárosának szívében</span></div>
+      <div class="stop-meta"><span class="meta-label">MEGÁLLÓ AZONOSÍTÓ</span><strong>SZ-001</strong></div>
+      <div class="stop-meta stop-meta-right"><span class="meta-label">KÖZLEKEDÉSI KAPCSOLAT</span><strong>Helyi autóbusz</strong></div>
+    </section>
+  </main>
+  <footer class="page-footer"><span>© 2026 MENETREND SZEGED</span><span>KÉSZÜLT SZERETETTEL <span class="footer-heart">♥</span> A NAPFÉNY VÁROSÁBAN</span></footer>
+</div>
